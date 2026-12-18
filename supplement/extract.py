@@ -1,10 +1,17 @@
-import os
+"""Print the IP address of another container on the same Docker bridge network.
+
+Usage: python extract.py <container_name>
+"""
+import re
+import subprocess
 import sys
-def extractIP(name):
-	os.system("ping -c 1 %s > extractIP.txt"%(name))
-	f = open("out.txt","r")
-	ip = f.read().split(" ")[2][1:-1]
-	f.close()
-	os.system("rm extractIP.txt")
-	return ip
-print(extractIP(sys.argv[1]))
+
+
+def extract_ip(name):
+    out = subprocess.run(["ping", "-c", "1", name], capture_output=True, text=True, check=True).stdout
+    # First line looks like: "PING test2 (172.18.0.3) 56(84) bytes of data."
+    return re.search(r"\(([\d.]+)\)", out).group(1)
+
+
+if __name__ == "__main__":
+    print(extract_ip(sys.argv[1]))

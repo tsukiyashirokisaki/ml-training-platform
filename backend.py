@@ -1,8 +1,6 @@
 from flask import Flask, jsonify, request, send_file, send_from_directory
 import datetime
-from flask_pymongo import PyMongo
 from flask_cors import CORS
-import json
 import os
 from sklearn.model_selection import train_test_split
 from utils import Colors,plot_one_box,sampleName,readLabels,xywhn2xyxy
@@ -15,7 +13,7 @@ from threading import Lock
 import pathlib
 app = Flask(__name__)
 CORS(app)
-root = "./upload/"    
+root = "./upload/"
 test_size = 0.1
 sampleNum = 5
 colors = Colors()
@@ -46,7 +44,10 @@ def uploadImg():
             jpgs.append(f)
         app.logger.info(f)
         app.logger.info(f.filename)
-    if len(jpgs)!=len(txts):
+    # pair images and labels by file name, not by upload order
+    jpgs.sort(key=lambda f: f.filename)
+    txts.sort(key=lambda f: f.filename)
+    if len(jpgs)==0 or len(jpgs)!=len(txts):
         app.logger.info("filesize not match")
         return jsonify({"result":"error"})
     for jpg,txt in zip(jpgs,txts):
@@ -56,7 +57,8 @@ def uploadImg():
     if len(jpgs)==1:
         jpgs[0].save(root+"images/train/"+jpg.filename)
         txts[0].save(root+"labels/train/"+txt.filename)
-    jpgTrain,jpgVal,txtTrain,txtVal = train_test_split(jpgs,txts,test_size=0.1)
+        return jsonify({"result":"ok"})
+    jpgTrain,jpgVal,txtTrain,txtVal = train_test_split(jpgs,txts,test_size=test_size)
     for jpg,txt in zip(jpgTrain,txtTrain):
         jpg.save(root+"images/train/"+jpg.filename)
         txt.save(root+"labels/train/"+txt.filename)
@@ -106,13 +108,6 @@ def sendLog():
             f.close()
         socketio.sleep(1)
         prevMtime = mtime
-    
-        
 
-    
-
-# @app.route('/test')
-# def test():
-#     return jsonify({"status":"ok"})
 if __name__ == "__main__":
-    socketio.run(app=app,host="0.0.0.0", debug=False)
+    socketio.run(app=app, host="0.0.0.0", port=int(os.environ.get("PORT", 5000)), debug=False)

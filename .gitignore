@@ -1,4 +1,16 @@
+# dependencies / build
 frontend/node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+
+# runtime data
 upload/images/
 upload/labels/
-__pycache__/
+mlruns/
+supplement/ocr/data/output/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

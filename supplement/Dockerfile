@@ -6,7 +6,7 @@ RUN pip install opencv-python
 RUN apt install libgl1-mesa-glx -y
 RUN pip install Pillow
 RUN pip install numpy
-RUN pip install sklearn
+RUN pip install scikit-learn
 RUN pip install mlflow
 RUN git clone https://github.com/tsukiyashirokisaki/imgServer
 RUN cp imgServer/supplement/classify.py .
