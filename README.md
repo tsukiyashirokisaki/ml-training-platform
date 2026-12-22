@@ -1,4 +1,4 @@
-# imgServer: a web platform for ML training data and jobs
+# ML Training Platform
 
 A Flask + Vue.js platform for preparing image datasets and running containerized deep-learning training jobs. You upload labeled images in the browser. The server validates them, splits them into train and validation sets, and draws the bounding boxes so you can check the labels. Training logs stream to the page live, and finished models can be downloaded. A set of Dockerized training pipelines (YOLOv5 object detection, Keras image classification, keras-ocr text recognition) tracks experiments with MLflow.
 
@@ -55,8 +55,8 @@ PORT=5050 python backend.py
 Or with Docker:
 
 ```bash
-docker build -t imgserver .
-docker run -p 5000:5000 imgserver
+docker build -t ml-training-platform .
+docker run -p 5000:5000 ml-training-platform
 ```
 
 Class names for the label preview come from `upload/coco128.yaml`. Edit it to match your dataset.

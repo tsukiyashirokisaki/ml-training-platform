@@ -30,7 +30,7 @@ Every label under data/labels/ correspond to the image file under data/images/ o
 
 001.jpg
 
-<img src="https://github.com/tsukiyashirokisaki/imgServer/blob/main/frontend/src/assets/000.png?raw=true" width=30%>
+<img src="https://github.com/tsukiyashirokisaki/ml-training-platform/blob/main/frontend/src/assets/000.png?raw=true" width=30%>
 
 001.csv
 
